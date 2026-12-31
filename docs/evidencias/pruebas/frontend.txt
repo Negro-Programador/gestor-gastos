@@ -1,23 +1,24 @@
-> Building...
-√ Building...
+❯ Building...
+✔ Building...
 Initial chunk files            | Names                       |  Raw size
-styles.css                     | styles                      |  14.94 kB | 
+styles.css                     | styles                      |  20.49 kB | 
 chunk-CGZBV6BD.js              | -                           |   4.07 kB | 
 spec-app-graficas-agregados.js | spec-app-graficas-agregados |   2.56 kB | 
 spec-app-app.js                | spec-app-app                |   1.50 kB | 
 init-testbed.js                | init-testbed                |   1.21 kB | 
 vitest-mock-patch.js           | vitest-mock-patch           | 974 bytes | 
+spec-app-compartido-meses.js   | spec-app-compartido-meses   | 679 bytes | 
 
-                               | Initial total               |  25.26 kB
+                               | Initial total               |  31.49 kB
 
-Application bundle generation complete. [1.326 seconds] - 2026-12-31T03:40:00.149Z
+Application bundle generation complete. [1.324 seconds] - 2026-12-31T20:27:51.033Z
 
 
  RUN  v4.1.12 C:/workspace/control-gastos/frontend
 
 
- Test Files  2 passed (2)
-      Tests  3 passed (3)
-   Start at  22:40:00
-   Duration  1.85s (transform 85ms, setup 864ms, import 93ms, tests 47ms, environment 2.22s)
+ Test Files  3 passed (3)
+      Tests  4 passed (4)
+   Start at  15:27:51
+   Duration  1.87s (transform 123ms, setup 1.24s, import 117ms, tests 49ms, environment 3.43s)
 

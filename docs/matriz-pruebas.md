@@ -6,7 +6,7 @@ Ejecución automática: 30 de diciembre de 2026, entorno local. Salidas completa
 |---|---|---|
 | API (Postman, ejecutada con Newman) | 21 peticiones, 29 aserciones | Sin fallos |
 | Unitarias e integración del backend (JUnit, Mockito, MockMvc) | 24 | Pasan |
-| Unitarias del frontend (Vitest) | 3 | Pasan |
+| Unitarias del frontend (Vitest) | 4 | Pasan |
 | Interfaz (funcionales y responsivas) | 10 | Ver detalle |
 | Conexión con la nube | 3 | 2 pasan, 1 pendiente |
 
@@ -47,7 +47,7 @@ Ejecución automática: 30 de diciembre de 2026, entorno local. Salidas completa
 | presupuestos | `PresupuestoServiceTest` | Estados normal, cerca y superado | 3 |
 | presupuestos | `PresupuestoApiTest` | Cálculo, duplicado, categoría inexistente y 503 | 4 |
 | los tres | `DocumentacionTest` | Especificación OpenAPI disponible | 3 |
-| frontend | `app.spec.ts`, `agregados.spec.ts` | Arranque y sumas de las gráficas | 3 |
+| frontend | `app.spec.ts`, `agregados.spec.ts`, `meses.spec.ts` | Arranque, sumas de las gráficas y cambio de mes | 4 |
 
 ## 3. Interfaz
 

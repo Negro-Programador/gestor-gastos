@@ -25,8 +25,8 @@ Muchas personas no saben en qué se les va el dinero hasta que se les acaba. Con
 | RF-02 | Iniciar y cerrar sesión |
 | RF-03 | Crear, consultar, renombrar y eliminar categorías |
 | RF-04 | Crear, consultar, editar y eliminar movimientos (ingreso o gasto) |
-| RF-05 | Filtrar movimientos por fecha y categoría |
-| RF-06 | Ver ingresos, gastos y saldo del mes |
+| RF-05 | Filtrar movimientos por fecha, categoría y tipo, y buscarlos por texto |
+| RF-06 | Ver ingresos, gastos y saldo del mes que se elija |
 | RF-07 | Fijar, editar y eliminar un límite mensual por categoría |
 | RF-08 | Avisar al llegar al 80 % de un presupuesto y al superarlo |
 | RF-09 | Ver gráficas por categoría y de los últimos seis meses |
@@ -167,5 +167,7 @@ Repositorio: <https://github.com/Negro-Programador/gestor-gastos>
 |---|---|---|---|
 | [`4155a7b`](https://github.com/Negro-Programador/gestor-gastos/commit/4155a7b) | Alejandro Santos | 30/12/2026 | Aplicación: frontend, tres microservicios, pruebas, despliegue y documentación |
 | [`35d3317`](https://github.com/Negro-Programador/gestor-gastos/commit/35d3317) | Alejandro Santos | 30/12/2026 | `.gitignore` en la raíz |
+| [`ca802f7`](https://github.com/Negro-Programador/gestor-gastos/commit/ca802f7) | Alejandro Santos | 31/12/2026 | Despliegue en Google Cloud: documentos y evidencias |
+| [`07be1d0`](https://github.com/Negro-Programador/gestor-gastos/commit/07be1d0) | Alejandro Santos | 31/12/2026 | Rediseño del frontend para computador y celular |
 
 El historial completo está en la [página de commits](https://github.com/Negro-Programador/gestor-gastos/commits/main).
