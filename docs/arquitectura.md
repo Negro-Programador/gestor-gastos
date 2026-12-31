@@ -4,7 +4,7 @@
 |---|---|
 | **Autor** | Alejandro Santos (trabajo individual) |
 | **Número de ficha** | 55571 |
-| **Programa académico** | Ingeniería Web |
+| **Programa académico** | Ingeniería de Sistemas |
 | **Asignatura** | Ingeniería Web |
 | **Docente** | Pedro Daniel Ospina Arias |
 | **Institución** | Corporación Unificada Nacional de Educación Superior (CUN) |
