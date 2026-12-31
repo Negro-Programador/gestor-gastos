@@ -1,3 +1,39 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .tarjeta {
+    @apply rounded-2xl border border-slate-200 bg-white p-4;
+  }
+
+  .campo {
+    @apply mt-1 w-full rounded-lg border border-slate-300 bg-white p-2 text-base;
+  }
+
+  .boton {
+    @apply inline-flex items-center justify-center gap-1 rounded-lg bg-emerald-700 px-4 py-2 font-medium text-white hover:bg-emerald-800 disabled:cursor-default disabled:opacity-50;
+  }
+
+  .boton-suave {
+    @apply inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 hover:bg-slate-100;
+  }
+
+  .chip {
+    @apply rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 peer-checked:border-emerald-700 peer-checked:bg-emerald-50 peer-checked:font-medium peer-checked:text-emerald-800 peer-focus-visible:outline-2 peer-focus-visible:outline-emerald-700;
+  }
+
+  .aviso-error {
+    @apply rounded-lg bg-red-50 p-3 text-red-700;
+  }
+}

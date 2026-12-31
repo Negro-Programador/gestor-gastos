@@ -1,9 +1,10 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Chart, ChartConfiguration, registerables } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 
-import { GastosService, Movimiento, fechaIso, mensajeError } from '../gastos/gastos.service';
+import { primerDia } from '../compartido/meses';
+import { Movimiento } from '../gastos/gastos.service';
 import { gastosPorCategoria, porMes } from './agregados';
 
 Chart.register(...registerables);
@@ -26,11 +27,9 @@ const rejilla = { color: '#e5e7eb' };
   selector: 'app-graficas',
   imports: [BaseChartDirective, CurrencyPipe],
   template: `
-    @if (error()) {
-      <p role="alert" class="mt-4 rounded-lg bg-red-50 p-3 text-red-700">{{ error() }}</p>
-    } @else {
-      <section class="mt-4 rounded-xl bg-white p-4 shadow">
-        <h2 class="font-bold">Gastos por categoría este mes</h2>
+    <div class="mt-3 grid gap-3 lg:grid-cols-2">
+      <section class="tarjeta min-w-0">
+        <h2 class="font-bold">Gastos por categoría</h2>
         @if (categorias().length) {
           <div class="relative" [style.height.px]="categorias().length * 40 + 40">
             <canvas baseChart type="bar" [data]="datosCategorias()" [options]="opcionesCategorias"
@@ -50,11 +49,11 @@ const rejilla = { color: '#e5e7eb' };
             </table>
           </details>
         } @else {
-          <p class="text-slate-500">Aún no hay gastos este mes.</p>
+          <p class="text-slate-500">No hay gastos en este mes.</p>
         }
       </section>
 
-      <section class="mt-4 rounded-xl bg-white p-4 shadow">
+      <section class="tarjeta min-w-0">
         <h2 class="font-bold">Ingresos y gastos, últimos 6 meses</h2>
         <div class="relative h-64">
           <canvas baseChart type="bar" [data]="datosMeses()" [options]="opcionesMeses"
@@ -78,19 +77,17 @@ const rejilla = { color: '#e5e7eb' };
           </table>
         </details>
       </section>
-    }
+    </div>
   `,
 })
 export class Graficas {
-  private readonly hoy = new Date();
-  private readonly movimientos = signal<Movimiento[]>([]);
-  protected readonly error = signal('');
+  readonly movimientos = input.required<Movimiento[]>();
+  readonly mes = input.required<string>();
 
-  protected readonly categorias = computed(() => {
-    const mes = fechaIso(this.hoy).slice(0, 7);
-    return gastosPorCategoria(this.movimientos().filter((m) => m.fecha.startsWith(mes)));
-  });
-  protected readonly meses = computed(() => porMes(this.movimientos(), this.hoy));
+  protected readonly categorias = computed(() =>
+    gastosPorCategoria(this.movimientos().filter((m) => m.fecha.startsWith(this.mes()))),
+  );
+  protected readonly meses = computed(() => porMes(this.movimientos(), primerDia(this.mes())));
 
   protected readonly datosCategorias = computed<ChartConfiguration<'bar'>['data']>(() => ({
     labels: this.categorias().map((t) => t.etiqueta),
@@ -130,15 +127,4 @@ export class Graficas {
       y: { beginAtZero: true, grid: rejilla, ticks: { callback: (v) => compacto.format(Number(v)) } },
     },
   };
-
-  constructor() {
-    const desde = new Date(this.hoy.getFullYear(), this.hoy.getMonth() - 5, 1);
-    const hasta = new Date(this.hoy.getFullYear(), this.hoy.getMonth() + 1, 0);
-    inject(GastosService)
-      .movimientos({ desde: fechaIso(desde), hasta: fechaIso(hasta) })
-      .subscribe({
-        next: (lista) => this.movimientos.set(lista),
-        error: (e) => this.error.set(mensajeError(e)),
-      });
-  }
 }

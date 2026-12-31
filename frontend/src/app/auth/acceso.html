@@ -1,5 +1,5 @@
-<main class="flex min-h-screen items-center justify-center bg-slate-100 p-4">
-  <section class="w-full max-w-sm rounded-xl bg-white p-6 shadow">
+<main class="flex min-h-screen items-center justify-center bg-emerald-900 p-4">
+  <section class="w-full max-w-sm rounded-2xl bg-white p-6 sm:p-8">
     <h1 class="text-2xl font-bold text-slate-800">Control de gastos</h1>
     <h2 class="mb-6 text-slate-500">{{ esRegistro ? 'Crea tu cuenta' : 'Inicia sesión' }}</h2>
 
@@ -10,7 +10,7 @@
           <input
             formControlName="nombre"
             autocomplete="name"
-            class="mt-1 w-full rounded-lg border border-slate-300 p-2"
+            class="campo"
           />
           @if (invalido('nombre')) {
             <span class="text-red-600">Escribe tu nombre (máximo 80 caracteres).</span>
@@ -24,7 +24,7 @@
           formControlName="email"
           type="email"
           autocomplete="email"
-          class="mt-1 w-full rounded-lg border border-slate-300 p-2"
+          class="campo"
         />
         @if (invalido('email')) {
           <span class="text-red-600">Escribe un correo válido.</span>
@@ -37,7 +37,7 @@
           formControlName="password"
           type="password"
           [autocomplete]="esRegistro ? 'new-password' : 'current-password'"
-          class="mt-1 w-full rounded-lg border border-slate-300 p-2"
+          class="campo"
         />
         @if (invalido('password')) {
           <span class="text-red-600">
@@ -53,7 +53,7 @@
       <button
         type="submit"
         [disabled]="enviando()"
-        class="w-full rounded-lg bg-emerald-700 p-2 font-semibold text-white disabled:opacity-50"
+        class="boton w-full"
       >
         {{ esRegistro ? 'Registrarme' : 'Entrar' }}
       </button>

@@ -9,49 +9,62 @@ import { Categoria, GastosService, Tipo, fechaIso, mensajeError } from './gastos
   selector: 'app-movimiento-form',
   imports: [ReactiveFormsModule, RouterLink],
   template: `
-    <h1 class="mb-4 text-2xl font-bold">{{ id ? 'Editar movimiento' : 'Nuevo movimiento' }}</h1>
+    <h1 class="mb-4 text-center text-2xl font-bold">{{ id ? 'Editar movimiento' : 'Nuevo movimiento' }}</h1>
 
     @if (sinCategorias()) {
-      <p class="mb-3 rounded-lg bg-amber-50 p-3">
+      <p class="mx-auto mb-3 max-w-md rounded-lg bg-amber-50 p-3">
         Primero <a routerLink="/categorias" class="underline">crea una categoría</a>.
       </p>
     }
 
-    <form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate class="max-w-md space-y-3 rounded-xl bg-white p-4 shadow">
-      <label class="block text-sm font-medium">Tipo
-        <select formControlName="tipo" class="mt-1 w-full rounded-lg border border-slate-300 p-2">
-          <option value="GASTO">Gasto</option>
-          <option value="INGRESO">Ingreso</option>
-        </select>
-      </label>
-      <label class="block text-sm font-medium">Categoría
-        <select formControlName="categoriaId" class="mt-1 w-full rounded-lg border border-slate-300 p-2">
-          <option [ngValue]="0" disabled>Selecciona una</option>
-          @for (c of categorias(); track c.id) {
-            <option [ngValue]="c.id">{{ c.nombre }}</option>
-          }
-        </select>
-        @if (invalido('categoriaId')) { <span class="text-red-600">Selecciona una categoría.</span> }
-      </label>
-      <label class="block text-sm font-medium">Monto
-        <input type="number" formControlName="monto" min="0.01" step="0.01" class="mt-1 w-full rounded-lg border border-slate-300 p-2" />
+    <form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate class="tarjeta mx-auto max-w-md space-y-4">
+      <fieldset class="grid grid-cols-2 gap-2 text-center">
+        <legend class="sr-only">Tipo</legend>
+        <label>
+          <input type="radio" formControlName="tipo" value="GASTO" class="peer sr-only" />
+          <span class="chip block !rounded-lg">Gasto</span>
+        </label>
+        <label>
+          <input type="radio" formControlName="tipo" value="INGRESO" class="peer sr-only" />
+          <span class="chip block !rounded-lg">Ingreso</span>
+        </label>
+      </fieldset>
+
+      <label class="block text-center text-sm text-slate-500">Monto
+        <input type="number" inputmode="decimal" formControlName="monto" min="0.01" step="0.01" placeholder="0"
+          class="campo text-center !text-3xl font-bold text-slate-800" />
         @if (invalido('monto')) { <span class="text-red-600">El monto debe ser mayor que cero.</span> }
       </label>
+
+      <fieldset>
+        <legend class="mb-2 text-sm font-medium">Categoría</legend>
+        <div class="flex flex-wrap gap-2">
+          @for (c of categorias(); track c.id) {
+            <label>
+              <input type="radio" formControlName="categoriaId" [value]="c.id" class="peer sr-only" />
+              <span class="chip block">{{ c.nombre }}</span>
+            </label>
+          }
+          <a routerLink="/categorias" class="chip border-dashed">+ Nueva</a>
+        </div>
+        @if (invalido('categoriaId')) { <span class="text-sm text-red-600">Selecciona una categoría.</span> }
+      </fieldset>
+
       <label class="block text-sm font-medium">Fecha
-        <input type="date" formControlName="fecha" class="mt-1 w-full rounded-lg border border-slate-300 p-2" />
+        <input type="date" formControlName="fecha" class="campo" />
         @if (invalido('fecha')) { <span class="text-red-600">Elige una fecha.</span> }
       </label>
       <label class="block text-sm font-medium">Descripción (opcional)
-        <input formControlName="descripcion" maxlength="120" class="mt-1 w-full rounded-lg border border-slate-300 p-2" />
+        <input formControlName="descripcion" maxlength="120" class="campo" />
       </label>
 
       @if (error()) {
-        <p role="alert" class="rounded-lg bg-red-50 p-3 text-red-700">{{ error() }}</p>
+        <p role="alert" class="aviso-error">{{ error() }}</p>
       }
 
       <div class="flex gap-3">
-        <button type="submit" [disabled]="enviando()" class="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white disabled:opacity-50">Guardar</button>
-        <a routerLink="/movimientos" class="self-center underline">Cancelar</a>
+        <button type="submit" [disabled]="enviando()" class="boton flex-1">Guardar</button>
+        <a routerLink="/movimientos" class="boton-suave">Cancelar</a>
       </div>
     </form>
   `,

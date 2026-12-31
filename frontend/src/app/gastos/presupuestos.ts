@@ -2,75 +2,74 @@ import { CurrencyPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
+import { BarraPresupuesto } from '../compartido/barra-presupuesto';
+import { SelectorMes } from '../compartido/selector-mes';
 import { Categoria, GastosService, fechaIso, mensajeError } from './gastos.service';
 import { Presupuesto, PresupuestosService } from './presupuestos.service';
 
 @Component({
   selector: 'app-presupuestos',
-  imports: [ReactiveFormsModule, CurrencyPipe],
+  imports: [ReactiveFormsModule, CurrencyPipe, BarraPresupuesto, SelectorMes],
   template: `
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
       <h1 class="text-2xl font-bold">Presupuestos</h1>
-      <label class="text-sm">Mes
-        <input type="month" [value]="mes()" (change)="cambiarMes($event)" class="ml-2 rounded-lg border border-slate-300 bg-white p-2" />
-      </label>
+      <app-selector-mes [mes]="mes()" (mesChange)="cambiarMes($event)" />
     </div>
 
-    <form [formGroup]="formulario" (ngSubmit)="guardar()" class="mb-4 flex flex-wrap items-end gap-2">
-      <label class="min-w-0 flex-1 text-sm">Categoría
-        <select formControlName="categoriaId" class="mt-1 w-full rounded-lg border border-slate-300 bg-white p-2">
+    <form [formGroup]="formulario" (ngSubmit)="guardar()" class="tarjeta mb-3 flex flex-wrap items-end gap-2">
+      <label class="min-w-40 flex-1 text-sm">Categoría
+        <select formControlName="categoriaId" class="campo">
           <option [ngValue]="0" disabled>Selecciona una</option>
           @for (c of categorias(); track c.id) {
             <option [ngValue]="c.id">{{ c.nombre }}</option>
           }
         </select>
       </label>
-      <label class="text-sm">Límite
-        <input type="number" formControlName="limite" min="0.01" step="0.01" class="mt-1 w-full rounded-lg border border-slate-300 bg-white p-2" />
+      <label class="min-w-32 flex-1 text-sm">Límite
+        <input type="number" inputmode="decimal" formControlName="limite" min="0.01" step="0.01" class="campo" />
       </label>
-      <button type="submit" [disabled]="formulario.invalid" class="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white disabled:opacity-50">
+      <button type="submit" [disabled]="formulario.invalid" class="boton">
         {{ editando() ? 'Guardar cambios' : 'Agregar' }}
       </button>
       @if (editando()) {
-        <button type="button" class="px-2 py-2 underline" (click)="cancelar()">Cancelar</button>
+        <button type="button" class="boton-suave" (click)="cancelar()">Cancelar</button>
       }
     </form>
 
     @if (error()) {
-      <p role="alert" class="mb-3 rounded-lg bg-red-50 p-3 text-red-700">{{ error() }}</p>
+      <p role="alert" class="aviso-error mb-3">{{ error() }}</p>
     }
 
-    <ul class="space-y-3">
+    <ul class="grid gap-3 lg:grid-cols-2">
       @for (p of presupuestos(); track p.id) {
-        <li class="rounded-xl bg-white p-4 shadow">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-medium">{{ p.categoria }}</span>
-            <span class="flex gap-3 text-sm">
-              <button type="button" class="text-emerald-700 underline" (click)="editar(p)">Editar</button>
-              @if (porBorrar() === p.id) {
-                <button type="button" class="font-bold text-red-700 underline" (click)="eliminar(p)">Confirmar</button>
-                <button type="button" class="underline" (click)="porBorrar.set(null)">No</button>
-              } @else {
-                <button type="button" class="text-red-700 underline" (click)="porBorrar.set(p.id)">Eliminar</button>
-              }
-            </span>
+        <li class="tarjeta">
+          <div class="mb-2 flex justify-between gap-3">
+            <span class="truncate font-medium">{{ p.categoria }}</span>
+            <span [class.text-red-700]="p.estado === 'SUPERADO'">{{ p.porcentaje }} %</span>
           </div>
-          <p class="text-sm text-slate-500">
-            {{ p.gastado | currency: 'COP' : '$' : '1.0-2' }} de {{ p.limite | currency: 'COP' : '$' : '1.0-2' }} ({{ p.porcentaje }} %)
+          <app-barra-presupuesto [presupuesto]="p" />
+          <p class="mt-2 text-sm text-slate-500">
+            {{ p.gastado | currency: 'COP' : '$' : '1.0-2' }} de {{ p.limite | currency: 'COP' : '$' : '1.0-2' }}
           </p>
-          <div class="my-1 h-2 w-full overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin="0" aria-valuemax="100"
-            [attr.aria-valuenow]="p.porcentaje < 100 ? p.porcentaje : 100" [attr.aria-label]="'Uso de ' + p.categoria">
-            <div class="h-full rounded-full" [class]="p.estado === 'SUPERADO' ? 'bg-red-600' : p.estado === 'CERCA' ? 'bg-amber-500' : 'bg-emerald-600'"
-              [style.width.%]="p.porcentaje < 100 ? p.porcentaje : 100"></div>
-          </div>
           @if (p.estado === 'SUPERADO') {
-            <p class="text-sm font-bold text-red-700">Superaste el presupuesto.</p>
+            <p class="text-sm font-bold text-red-700">Superaste el presupuesto por {{ p.gastado - p.limite | currency: 'COP' : '$' : '1.0-2' }}.</p>
           } @else if (p.estado === 'CERCA') {
-            <p class="text-sm font-bold text-amber-700">Estás cerca del límite.</p>
+            <p class="text-sm font-bold text-amber-700">Estás cerca del límite. Quedan {{ p.limite - p.gastado | currency: 'COP' : '$' : '1.0-2' }}.</p>
+          } @else {
+            <p class="text-sm">Quedan {{ p.limite - p.gastado | currency: 'COP' : '$' : '1.0-2' }}.</p>
           }
+          <div class="mt-3 flex justify-end gap-2">
+            <button type="button" class="boton-suave" (click)="editar(p)">Editar</button>
+            @if (porBorrar() === p.id) {
+              <button type="button" class="boton !bg-red-700" (click)="eliminar(p)">Confirmar</button>
+              <button type="button" class="boton-suave" (click)="porBorrar.set(null)">No</button>
+            } @else {
+              <button type="button" class="boton-suave !text-red-700" (click)="porBorrar.set(p.id)">Eliminar</button>
+            }
+          </div>
         </li>
       } @empty {
-        <li class="rounded-xl bg-white p-4 text-slate-500">No hay presupuestos para este mes.</li>
+        <li class="tarjeta text-slate-500">No hay presupuestos para este mes.</li>
       }
     </ul>
   `,
@@ -99,13 +98,10 @@ export class Presupuestos {
     this.cargar();
   }
 
-  protected cambiarMes(evento: Event): void {
-    const valor = (evento.target as HTMLInputElement).value;
-    if (valor) {
-      this.mes.set(valor);
-      this.cancelar();
-      this.cargar();
-    }
+  protected cambiarMes(mes: string): void {
+    this.mes.set(mes);
+    this.cancelar();
+    this.cargar();
   }
 
   protected editar(p: Presupuesto): void {
