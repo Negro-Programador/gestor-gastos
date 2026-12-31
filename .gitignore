@@ -1,0 +1,17 @@
+# Secretos y llaves: nunca se suben
+.env
+.env.*
+*.key
+*.pem
+ssh-key-*
+
+# Compilados y dependencias
+node_modules/
+target/
+dist/
+.angular/
+
+# Registros y archivos del sistema
+*.log
+Thumbs.db
+.DS_Store
