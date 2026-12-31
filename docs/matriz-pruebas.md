@@ -54,11 +54,11 @@ Ejecución automática: 30 de diciembre de 2026, entorno local. Salidas completa
 | ID | Caso | Resultado esperado | Resultado | Evidencia |
 |---|---|---|---|---|
 | UI-01 | Registro con campos vacíos | Mensaje en cada campo | Pasa | `evidencias/responsivo/*-validaciones.png` |
-| UI-02 | Contraseña equivocada | "Correo o contraseña incorrectos" | Pasa (manual) | Falta captura |
-| UI-03 | Registro, cierre e inicio de sesión | Entra y sale de la zona protegida | Pasa (manual) | Falta captura |
+| UI-02 | Contraseña equivocada | "Correo o contraseña incorrectos" | Pasa | `evidencias/funcionales/ui02-contrasena-equivocada.png` |
+| UI-03 | Registro, cierre e inicio de sesión | Entra y sale de la zona protegida | Pasa | `evidencias/funcionales/ui03*.png` |
 | UI-04 | Crear categoría y movimiento | Aparecen en el listado y el resumen | Pasa (manual) | `evidencias/responsivo/*-movimientos.png` |
-| UI-05 | Editar movimiento | El monto nuevo se muestra | Pasa (manual) | Falta captura |
-| UI-06 | Borrar categoría en uso | Mensaje de rechazo | Pasa (manual) | Falta captura |
+| UI-05 | Editar movimiento | El monto nuevo se muestra | Pasa | `evidencias/funcionales/ui05*.png` |
+| UI-06 | Borrar categoría en uso | Mensaje de rechazo | Pasa | `evidencias/funcionales/ui06-categoria-en-uso.png` |
 | UI-07 | Alertas de presupuesto | Avisos de "cerca" y "superado" | Pasa | `evidencias/responsivo/*-presupuestos.png` |
 | UI-08 | Vista celular, 375 px | Sin desplazamiento horizontal en 7 pantallas | Pasa | `evidencias/responsivo/celular-*.png` |
 | UI-09 | Vista tableta, 768 px | Sin desplazamiento horizontal en 7 pantallas | Pasa | `evidencias/responsivo/tableta-*.png` |
