@@ -41,8 +41,8 @@ Muchas personas no saben en qué se les va el dinero hasta que se les acaba. Con
 | RNF-04 | Diseño responsivo | Probado a 375, 768 y 1366 px |
 | RNF-05 | Errores comprensibles | Respuestas `ProblemDetail` y códigos HTTP |
 | RNF-06 | API documentada | OpenAPI y Swagger UI en cada servicio |
-| RNF-07 | Cifrado en tránsito en la nube | HTTPS automático con Caddy (pendiente de desplegar) |
-| RNF-08 | Costo cero | Capa Always Free de Oracle Cloud |
+| RNF-07 | Cifrado en tránsito en la nube | HTTPS en Firebase Hosting y Cloud Run |
+| RNF-08 | Costo cero | Capa gratuita de Google Cloud |
 
 ## 4. Arquitectura
 
@@ -57,7 +57,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    U([Navegador]) -->|HTTPS| W[Servidor web Caddy<br/>aplicación Angular]
+    U([Navegador]) -->|HTTPS| W[Firebase Hosting<br/>aplicación Angular]
     W -->|/api/auth| A[auth-service<br/>8081]
     W -->|/api/categorias<br/>/api/movimientos| M[movimientos-service<br/>8082]
     W -->|/api/presupuestos| P[presupuestos-service<br/>8083]
@@ -67,7 +67,19 @@ flowchart LR
     P --> DP[(esquema presupuestos)]
 ```
 
-Los tres esquemas viven en una sola instancia de PostgreSQL. En la nube cada servicio tiene su propio usuario de base de datos. En local, el proxy de Angular hace el papel de Caddy.
+Los tres esquemas viven en una sola instancia de PostgreSQL. En la nube cada servicio tiene su propio usuario de base de datos. En local, el proxy de Angular hace el papel de Firebase Hosting.
+
+### Despliegue en Google Cloud
+
+```mermaid
+flowchart TB
+    U([Navegador]) -->|HTTPS| F[Firebase Hosting<br/>aplicación Angular]
+    F -->|/api| R[Cloud Run<br/>auth, movimientos y presupuestos]
+    R -->|red privada, puerto 5432| V[(Compute Engine e2-micro<br/>PostgreSQL, sin IP pública)]
+    S[Secret Manager] -.->|claves| R
+```
+
+Aplicación publicada: <https://project-1898b2a9-22a1-44b1-953.web.app>
 
 ### 4.3 Componentes de un servicio
 
@@ -81,7 +93,7 @@ flowchart LR
 - **Microservicios por dominio:** identidad, movimientos y presupuestos se construyen, prueban y despliegan por separado.
 - **JWT compartido:** `auth-service` emite el token y los demás lo validan sin consultarlo en cada petición.
 - **Dependencia controlada:** si `movimientos-service` no responde, `presupuestos-service` devuelve 503.
-- **Contrapartida:** más piezas que mantener y una sola máquina en la nube, que es un único punto de fallo.
+- **Contrapartida:** más piezas que mantener y una sola máquina para la base de datos, que es un único punto de fallo.
 
 ## 5. Modelo de datos
 
@@ -131,7 +143,7 @@ Las relaciones "lógicas" cruzan esquemas y no tienen llave foránea, para que c
 | Backend | Java 17 y Spring Boot 4 | Seguridad, validación y acceso a datos integrados |
 | Base de datos | PostgreSQL | Datos relacionales, restricciones y tipo exacto para dinero |
 | Pruebas | JUnit, Mockito, Vitest y Postman | Cubren reglas, API e interfaz |
-| Despliegue | Docker Compose y Caddy en Oracle Cloud | Toda la aplicación en una máquina gratuita |
+| Despliegue | Cloud Run, Compute Engine y Firebase Hosting | Capa gratuita y servicios independientes |
 
 ## 7. Matriz de roles
 

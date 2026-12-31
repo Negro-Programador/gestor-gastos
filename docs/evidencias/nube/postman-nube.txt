@@ -1,0 +1,119 @@
+(node:19680) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Control de gastos
+
+□ 1. Autenticación
+└ Registrar usuario
+  POST https://project-1898b2a9-22a1-44b1-953.web.app/api/auth/registro [201 Created, 986B, 2.1s]
+  √  responde 201
+  √  devuelve token
+
+└ Registrar correo repetido
+  POST https://project-1898b2a9-22a1-44b1-953.web.app/api/auth/registro [409 Conflict, 728B, 193ms]
+  √  responde 409
+
+└ Registrar datos inválidos
+  POST https://project-1898b2a9-22a1-44b1-953.web.app/api/auth/registro [400 Bad Request, 723B, 188ms]
+  √  responde 400
+
+└ Iniciar sesión
+  POST https://project-1898b2a9-22a1-44b1-953.web.app/api/auth/login [200 OK, 976B, 368ms]
+  √  responde 200
+
+└ Iniciar sesión con clave errada
+  POST https://project-1898b2a9-22a1-44b1-953.web.app/api/auth/login [401 Unauthorized, 733B, 268ms]
+  √  responde 401
+
+└ Consultar perfil
+  GET https://project-1898b2a9-22a1-44b1-953.web.app/api/auth/me [200 OK, 827B, 202ms]
+  √  responde 200
+  √  es el usuario registrado
+
+└ Consultar perfil sin token
+  GET https://project-1898b2a9-22a1-44b1-953.web.app/api/auth/me [401 Unauthorized, 763B, 172ms]
+  √  responde 401
+
+□ 2. Categorías y movimientos
+└ Crear categoría
+  POST https://project-1898b2a9-22a1-44b1-953.web.app/api/categorias [201 Created, 785B, 1966ms]
+  √  responde 201
+
+└ Renombrar categoría
+  PUT https://project-1898b2a9-22a1-44b1-953.web.app/api/categorias/1 [200 OK, 782B, 231ms]
+  √  responde 200
+  √  cambia el nombre
+
+└ Crear movimiento
+  POST https://project-1898b2a9-22a1-44b1-953.web.app/api/movimientos [201 Created, 880B, 262ms]
+  √  responde 201
+
+└ Crear movimiento con monto negativo
+  POST https://project-1898b2a9-22a1-44b1-953.web.app/api/movimientos [400 Bad Request, 723B, 239ms]
+  √  responde 400
+
+└ Listar movimientos
+  GET https://project-1898b2a9-22a1-44b1-953.web.app/api/movimientos [200 OK, 880B, 275ms]
+  √  responde 200
+  √  hay un movimiento
+
+└ Actualizar movimiento
+  PUT https://project-1898b2a9-22a1-44b1-953.web.app/api/movimientos/1 [200 OK, 875B, 190ms]
+  √  responde 200
+  √  cambia el monto
+
+└ Borrar categoría en uso
+  DELETE https://project-1898b2a9-22a1-44b1-953.web.app/api/categorias/1 [409 Conflict, 749B, 179ms]
+  √  responde 409
+
+□ 3. Presupuestos
+└ Crear presupuesto
+  POST https://project-1898b2a9-22a1-44b1-953.web.app/api/presupuestos [201 Created, 895B, 2.1s]
+  √  responde 201
+  √  avisa que está cerca
+
+└ Bajar el límite
+  PUT https://project-1898b2a9-22a1-44b1-953.web.app/api/presupuestos/1 [200 OK, 889B, 338ms]
+  √  responde 200
+  √  queda superado
+
+└ Listar presupuestos del mes
+  GET https://project-1898b2a9-22a1-44b1-953.web.app/api/presupuestos?mes=2026-12 [200 OK, 894B, 230ms]
+  √  responde 200
+  √  calcula lo gastado
+
+└ Eliminar presupuesto
+  DELETE https://project-1898b2a9-22a1-44b1-953.web.app/api/presupuestos/1 [204 No Content, 730B, 192ms]
+  √  responde 204
+
+□ 4. Limpieza y recursos inexistentes
+└ Eliminar movimiento
+  DELETE https://project-1898b2a9-22a1-44b1-953.web.app/api/movimientos/1 [204 No Content, 730B, 192ms]
+  √  responde 204
+
+└ Consultar movimiento eliminado
+  GET https://project-1898b2a9-22a1-44b1-953.web.app/api/movimientos/1 [404 Not Found, 718B, 171ms]
+  √  responde 404
+
+└ Eliminar categoría
+  DELETE https://project-1898b2a9-22a1-44b1-953.web.app/api/categorias/1 [204 No Content, 730B, 179ms]
+  √  responde 204
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 21 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 21 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 29 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 11.3s                                         │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 1.86kB (approx)                              │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 489ms [min: 171ms, max: 2.1s, s.d.: 648ms] │
+└───────────────────────────────────────────────────────────────────┘

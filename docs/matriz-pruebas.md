@@ -8,7 +8,7 @@ Ejecución automática: 30 de diciembre de 2026, entorno local. Salidas completa
 | Unitarias e integración del backend (JUnit, Mockito, MockMvc) | 24 | Pasan |
 | Unitarias del frontend (Vitest) | 3 | Pasan |
 | Interfaz (funcionales y responsivas) | 10 | Ver detalle |
-| Conexión con la nube | 3 | **Pendientes** |
+| Conexión con la nube | 3 | 2 pasan, 1 pendiente |
 
 ## 1. API (colección `postman/control-gastos.postman_collection.json`)
 
@@ -64,10 +64,12 @@ Ejecución automática: 30 de diciembre de 2026, entorno local. Salidas completa
 | UI-09 | Vista tableta, 768 px | Sin desplazamiento horizontal en 7 pantallas | Pasa | `evidencias/responsivo/tableta-*.png` |
 | UI-10 | Vista escritorio, 1366 px | Sin desplazamiento horizontal en 7 pantallas | Pasa | `evidencias/responsivo/escritorio-*.png` |
 
-## 4. Conexión con la nube (pendiente del despliegue)
+## 4. Conexión con la nube
+
+URL pública (Google Cloud): <https://project-1898b2a9-22a1-44b1-953.web.app>. Ejecutado el 31 de diciembre de 2026.
 
 | ID | Caso | Resultado esperado | Resultado |
 |---|---|---|---|
-| NUBE-01 | Abrir la URL pública | Carga con HTTPS | Pendiente |
+| NUBE-01 | Abrir la URL pública | Carga con HTTPS | Pasa: `evidencias/nube/nube01-url-publica.png` |
 | NUBE-02 | Registro e inicio de sesión desde la URL pública | El cliente se comunica con el backend | Pendiente |
-| NUBE-03 | Colección de Postman contra la URL pública | 29 aserciones sin fallos | Pendiente |
+| NUBE-03 | Colección de Postman contra la URL pública | 29 aserciones sin fallos | Pasa: `evidencias/nube/postman-nube.txt` |

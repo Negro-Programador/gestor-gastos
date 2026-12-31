@@ -20,9 +20,9 @@ if (-not (gcloud compute firewall-rules list --filter="name=permitir-ssh-iap" --
 }
 
 # Devuelve el valor del secreto; si no existe, lo crea con un valor aleatorio.
-function Get-Secreto([string]$Nombre) {
-    if (gcloud secrets list --filter="name~/$Nombre$" --format="value(name)") {
-        return (gcloud secrets versions access latest --secret $Nombre)
+function Get-Secreto([string]$Secreto) {
+    if (gcloud secrets list --filter="name~/$Secreto$" --format="value(name)") {
+        return (gcloud secrets versions access latest --secret $Secreto)
     }
     $bytes = New-Object byte[] 32
     [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
@@ -30,7 +30,7 @@ function Get-Secreto([string]$Nombre) {
     $archivo = New-TemporaryFile
     try {
         [IO.File]::WriteAllText($archivo, $valor, $sinSalto)
-        Invoke-Paso "Crear secreto $Nombre" { gcloud secrets create $Nombre --data-file "$archivo" } | Out-Host
+        Invoke-Paso "Crear secreto $Secreto" { gcloud secrets create $Secreto --data-file "$archivo" } | Out-Host
     } finally { Remove-Item $archivo }
     return $valor
 }

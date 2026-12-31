@@ -15,3 +15,9 @@ dist/
 *.log
 Thumbs.db
 .DS_Store
+
+# Compilados para la máquina micro
+despliegue/oracle/micro/
+
+# Caché de Firebase
+.firebase/
