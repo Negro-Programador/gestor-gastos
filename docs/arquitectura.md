@@ -147,4 +147,13 @@ Proyecto individual: una sola persona asume todos los roles.
 | Analista de calidad | Alejandro Santos | Pruebas y matriz de casos | [`matriz-pruebas.md`](matriz-pruebas.md) |
 | Documentación y video | Alejandro Santos | Informe final y video | _pendiente_ |
 
-**Evidencia de commits:** _pendiente; se agrega cuando el repositorio esté publicado._
+### Evidencia de commits
+
+Repositorio: <https://github.com/Negro-Programador/gestor-gastos>
+
+| Commit | Autor | Fecha | Contenido |
+|---|---|---|---|
+| [`4155a7b`](https://github.com/Negro-Programador/gestor-gastos/commit/4155a7b) | Alejandro Santos | 30/12/2026 | Aplicación: frontend, tres microservicios, pruebas, despliegue y documentación |
+| [`35d3317`](https://github.com/Negro-Programador/gestor-gastos/commit/35d3317) | Alejandro Santos | 30/12/2026 | `.gitignore` en la raíz |
+
+El historial completo está en la [página de commits](https://github.com/Negro-Programador/gestor-gastos/commits/main).
