@@ -1,0 +1,19 @@
+# Con un nombre de dominio en SITIO, Caddy obtiene el certificado HTTPS solo.
+{$SITIO::80} {
+	encode gzip
+
+	@auth path /api/auth/*
+	reverse_proxy @auth auth:8081
+
+	@movimientos path /api/movimientos /api/movimientos/* /api/categorias /api/categorias/*
+	reverse_proxy @movimientos movimientos:8082
+
+	@presupuestos path /api/presupuestos /api/presupuestos/*
+	reverse_proxy @presupuestos presupuestos:8083
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

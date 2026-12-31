@@ -1,0 +1,132 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 25146 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ------------------< com.example:presupuestos-service >------------------
+[INFO] Building presupuestos-service 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ presupuestos-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ presupuestos-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ presupuestos-service ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ presupuestos-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ presupuestos-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.gastos.presupuestos.DocumentacionTest
+22:39:13.712 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.gastos.presupuestos.DocumentacionTest]: DocumentacionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:39:13.850 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.gastos.presupuestos.PresupuestosServiceApplication for test class com.example.gastos.presupuestos.DocumentacionTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-30T22:39:14.263-05:00  INFO 6404 --- [presupuestos-service] [           main] c.e.g.presupuestos.DocumentacionTest     : Starting DocumentacionTest using Java 17.0.12 with PID 6404 (started by Home in C:\workspace\control-gastos\services\presupuestos-service)
+2026-12-30T22:39:14.263-05:00  INFO 6404 --- [presupuestos-service] [           main] c.e.g.presupuestos.DocumentacionTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-30T22:39:15.061-05:00  INFO 6404 --- [presupuestos-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-30T22:39:15.121-05:00  INFO 6404 --- [presupuestos-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 50 ms. Found 1 JPA repository interface.
+2026-12-30T22:39:15.633-05:00  INFO 6404 --- [presupuestos-service] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-30T22:39:15.704-05:00  INFO 6404 --- [presupuestos-service] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-30T22:39:16.304-05:00  INFO 6404 --- [presupuestos-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-30T22:39:16.348-05:00  INFO 6404 --- [presupuestos-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-30T22:39:16.514-05:00  INFO 6404 --- [presupuestos-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:presupuestos user=SA
+2026-12-30T22:39:16.516-05:00  INFO 6404 --- [presupuestos-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-30T22:39:16.570-05:00  INFO 6404 --- [presupuestos-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:presupuestos]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: PRESUPUESTOS/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-30T22:39:17.355-05:00  INFO 6404 --- [presupuestos-service] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-30T22:39:17.404-05:00  INFO 6404 --- [presupuestos-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-30T22:39:17.556-05:00  INFO 6404 --- [presupuestos-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-30T22:39:17.874-05:00  WARN 6404 --- [presupuestos-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-30T22:39:18.704-05:00  INFO 6404 --- [presupuestos-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-30T22:39:18.704-05:00  INFO 6404 --- [presupuestos-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-30T22:39:18.714-05:00  INFO 6404 --- [presupuestos-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+2026-12-30T22:39:18.815-05:00  INFO 6404 --- [presupuestos-service] [           main] c.e.g.presupuestos.DocumentacionTest     : Started DocumentacionTest in 4.826 seconds (process running for 5.949)
+2026-12-30T22:39:18.817-05:00  WARN 6404 --- [presupuestos-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-30T22:39:18.818-05:00  WARN 6404 --- [presupuestos-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-30T22:39:19.450-05:00  INFO 6404 --- [presupuestos-service] [           main] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 261 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.040 s -- in com.example.gastos.presupuestos.DocumentacionTest
+[INFO] Running com.example.gastos.presupuestos.PresupuestoApiTest
+2026-12-30T22:39:19.566-05:00  INFO 6404 --- [presupuestos-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.gastos.presupuestos.PresupuestoApiTest]: PresupuestoApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-30T22:39:19.575-05:00  INFO 6404 --- [presupuestos-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.gastos.presupuestos.PresupuestosServiceApplication for test class com.example.gastos.presupuestos.PresupuestoApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-30T22:39:19.608-05:00  INFO 6404 --- [presupuestos-service] [           main] c.e.g.presupuestos.PresupuestoApiTest    : Starting PresupuestoApiTest using Java 17.0.12 with PID 6404 (started by Home in C:\workspace\control-gastos\services\presupuestos-service)
+2026-12-30T22:39:19.611-05:00  INFO 6404 --- [presupuestos-service] [           main] c.e.g.presupuestos.PresupuestoApiTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-30T22:39:19.798-05:00  INFO 6404 --- [presupuestos-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-30T22:39:19.812-05:00  INFO 6404 --- [presupuestos-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 7 ms. Found 1 JPA repository interface.
+2026-12-30T22:39:20.104-05:00  INFO 6404 --- [presupuestos-service] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-30T22:39:20.155-05:00  INFO 6404 --- [presupuestos-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-30T22:39:20.162-05:00  INFO 6404 --- [presupuestos-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-30T22:39:20.162-05:00  INFO 6404 --- [presupuestos-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:presupuestos user=SA
+2026-12-30T22:39:20.165-05:00  INFO 6404 --- [presupuestos-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-30T22:39:20.165-05:00  INFO 6404 --- [presupuestos-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:presupuestos]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: PRESUPUESTOS/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-30T22:39:20.221-05:00  INFO 6404 --- [presupuestos-service] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-30T22:39:20.221-05:00  INFO 6404 --- [presupuestos-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-30T22:39:20.337-05:00  WARN 6404 --- [presupuestos-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-30T22:39:20.614-05:00  INFO 6404 --- [presupuestos-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-30T22:39:20.614-05:00  INFO 6404 --- [presupuestos-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-30T22:39:20.616-05:00  INFO 6404 --- [presupuestos-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-30T22:39:20.655-05:00  INFO 6404 --- [presupuestos-service] [           main] c.e.g.presupuestos.PresupuestoApiTest    : Started PresupuestoApiTest in 1.075 seconds (process running for 7.789)
+2026-12-30T22:39:20.655-05:00  WARN 6404 --- [presupuestos-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-30T22:39:20.655-05:00  WARN 6404 --- [presupuestos-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.973 s -- in com.example.gastos.presupuestos.PresupuestoApiTest
+[INFO] Running com.example.gastos.presupuestos.PresupuestoServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.example.gastos.presupuestos.PresupuestoServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.834 s
+[INFO] Finished at: 2026-12-30T22:39:21-05:00
+[INFO] ------------------------------------------------------------------------

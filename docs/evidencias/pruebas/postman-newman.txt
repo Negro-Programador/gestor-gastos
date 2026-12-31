@@ -1,0 +1,119 @@
+(node:8688) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Control de gastos
+
+□ 1. Autenticación
+└ Registrar usuario
+  POST http://localhost:4200/api/auth/registro [201 Created, 543B, 142ms]
+  √  responde 201
+  √  devuelve token
+
+└ Registrar correo repetido
+  POST http://localhost:4200/api/auth/registro [409 Conflict, 413B, 16ms]
+  √  responde 409
+
+└ Registrar datos inválidos
+  POST http://localhost:4200/api/auth/registro [400 Bad Request, 408B, 28ms]
+  √  responde 400
+
+└ Iniciar sesión
+  POST http://localhost:4200/api/auth/login [200 OK, 538B, 66ms]
+  √  responde 200
+
+└ Iniciar sesión con clave errada
+  POST http://localhost:4200/api/auth/login [401 Unauthorized, 418B, 66ms]
+  √  responde 401
+
+└ Consultar perfil
+  GET http://localhost:4200/api/auth/me [200 OK, 389B, 22ms]
+  √  responde 200
+  √  es el usuario registrado
+
+└ Consultar perfil sin token
+  GET http://localhost:4200/api/auth/me [401 Unauthorized, 393B, 14ms]
+  √  responde 401
+
+□ 2. Categorías y movimientos
+└ Crear categoría
+  POST http://localhost:4200/api/categorias [201 Created, 342B, 9ms]
+  √  responde 201
+
+└ Renombrar categoría
+  PUT http://localhost:4200/api/categorias/7 [200 OK, 344B, 15ms]
+  √  responde 200
+  √  cambia el nombre
+
+└ Crear movimiento
+  POST http://localhost:4200/api/movimientos [201 Created, 443B, 10ms]
+  √  responde 201
+
+└ Crear movimiento con monto negativo
+  POST http://localhost:4200/api/movimientos [400 Bad Request, 408B, 52ms]
+  √  responde 400
+
+└ Listar movimientos
+  GET http://localhost:4200/api/movimientos [200 OK, 443B, 7ms]
+  √  responde 200
+  √  hay un movimiento
+
+└ Actualizar movimiento
+  PUT http://localhost:4200/api/movimientos/33 [200 OK, 438B, 11ms]
+  √  responde 200
+  √  cambia el monto
+
+└ Borrar categoría en uso
+  DELETE http://localhost:4200/api/categorias/7 [409 Conflict, 433B, 16ms]
+  √  responde 409
+
+□ 3. Presupuestos
+└ Crear presupuesto
+  POST http://localhost:4200/api/presupuestos [201 Created, 452B, 20ms]
+  √  responde 201
+  √  avisa que está cerca
+
+└ Bajar el límite
+  PUT http://localhost:4200/api/presupuestos/5 [200 OK, 451B, 16ms]
+  √  responde 200
+  √  queda superado
+
+└ Listar presupuestos del mes
+  GET http://localhost:4200/api/presupuestos?mes=2026-12 [200 OK, 456B, 13ms]
+  √  responde 200
+  √  calcula lo gastado
+
+└ Eliminar presupuesto
+  DELETE http://localhost:4200/api/presupuestos/5 [204 No Content, 267B, 12ms]
+  √  responde 204
+
+□ 4. Limpieza y recursos inexistentes
+└ Eliminar movimiento
+  DELETE http://localhost:4200/api/movimientos/33 [204 No Content, 267B, 7ms]
+  √  responde 204
+
+└ Consultar movimiento eliminado
+  GET http://localhost:4200/api/movimientos/33 [404 Not Found, 403B, 7ms]
+  √  responde 404
+
+└ Eliminar categoría
+  DELETE http://localhost:4200/api/categorias/7 [204 No Content, 267B, 7ms]
+  √  responde 204
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                21 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                21 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                29 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 1590ms                                     │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 1.86kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 26ms [min: 7ms, max: 142ms, s.d.: 31ms] │
+└────────────────────────────────────────────────────────────────┘

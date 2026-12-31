@@ -1,0 +1,71 @@
+{
+    "hosting":  {
+                    "public":  "frontend/dist/control-gastos-web/browser",
+                    "ignore":  [
+                                   "firebase.json",
+                                   "**/.*"
+                               ],
+                    "rewrites":  [
+                                     {
+                                         "source":  "/api/auth",
+                                         "run":  {
+                                                     "serviceId":  "auth-service",
+                                                     "region":  "us-central1"
+                                                 }
+                                     },
+                                     {
+                                         "source":  "/api/auth/**",
+                                         "run":  {
+                                                     "serviceId":  "auth-service",
+                                                     "region":  "us-central1"
+                                                 }
+                                     },
+                                     {
+                                         "source":  "/api/movimientos",
+                                         "run":  {
+                                                     "serviceId":  "movimientos-service",
+                                                     "region":  "us-central1"
+                                                 }
+                                     },
+                                     {
+                                         "source":  "/api/movimientos/**",
+                                         "run":  {
+                                                     "serviceId":  "movimientos-service",
+                                                     "region":  "us-central1"
+                                                 }
+                                     },
+                                     {
+                                         "source":  "/api/categorias",
+                                         "run":  {
+                                                     "serviceId":  "movimientos-service",
+                                                     "region":  "us-central1"
+                                                 }
+                                     },
+                                     {
+                                         "source":  "/api/categorias/**",
+                                         "run":  {
+                                                     "serviceId":  "movimientos-service",
+                                                     "region":  "us-central1"
+                                                 }
+                                     },
+                                     {
+                                         "source":  "/api/presupuestos",
+                                         "run":  {
+                                                     "serviceId":  "presupuestos-service",
+                                                     "region":  "us-central1"
+                                                 }
+                                     },
+                                     {
+                                         "source":  "/api/presupuestos/**",
+                                         "run":  {
+                                                     "serviceId":  "presupuestos-service",
+                                                     "region":  "us-central1"
+                                                 }
+                                     },
+                                     {
+                                         "source":  "**",
+                                         "destination":  "/index.html"
+                                     }
+                                 ]
+                }
+}

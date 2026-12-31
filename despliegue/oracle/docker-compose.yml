@@ -1,0 +1,77 @@
+# Toda la aplicación en una máquina. Solo el servidor web publica puertos.
+name: control-gastos
+
+x-servicio: &servicio
+  restart: unless-stopped
+  mem_limit: 768m
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: control_gastos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD}
+      MOVIMIENTOS_DB_PASSWORD: ${MOVIMIENTOS_DB_PASSWORD}
+      PRESUPUESTOS_DB_PASSWORD: ${PRESUPUESTOS_DB_PASSWORD}
+    volumes:
+      - datos:/var/lib/postgresql/data
+      - ./crear-esquemas.sh:/docker-entrypoint-initdb.d/crear-esquemas.sh:ro
+    healthcheck:
+      # Por TCP: durante la inicialización PostgreSQL aún no escucha en la red.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "control_gastos"]
+      interval: 5s
+      retries: 30
+
+  auth:
+    <<: *servicio
+    build: ../../services/auth-service
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/control_gastos?currentSchema=auth
+      DB_USER: auth_app
+      DB_PASSWORD: ${AUTH_DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+
+  movimientos:
+    <<: *servicio
+    build: ../../services/movimientos-service
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/control_gastos?currentSchema=movimientos
+      DB_USER: movimientos_app
+      DB_PASSWORD: ${MOVIMIENTOS_DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+
+  presupuestos:
+    <<: *servicio
+    build: ../../services/presupuestos-service
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/control_gastos?currentSchema=presupuestos
+      DB_USER: presupuestos_app
+      DB_PASSWORD: ${PRESUPUESTOS_DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      MOVIMIENTOS_URL: http://movimientos:8082
+
+  web:
+    build:
+      context: ../..
+      dockerfile: despliegue/oracle/web.Dockerfile
+    restart: unless-stopped
+    environment:
+      SITIO: ${SITIO}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - certificados:/data
+    depends_on:
+      - auth
+      - movimientos
+      - presupuestos
+
+volumes:
+  datos:
+  certificados:
